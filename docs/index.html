@@ -13,6 +13,8 @@
       --muted: #5d6672;
       --accent: #111418;
       --green: #22a055;
+      --amber: #d97706;
+      --danger: #dc2626;
       --bezel: #f7f7f5;
       --bezel-edge: #d7d8d4;
     }
@@ -27,7 +29,7 @@
     .wrap {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 26px 18px 52px;
     }
     header {
       display: flex;
@@ -35,7 +37,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     h1 {
       margin: 0;
@@ -74,7 +76,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .seg-group {
       display: inline-flex;
@@ -119,7 +121,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 12px 0 22px;
+      margin: 10px 0 22px;
     }
     .e1001-top-buttons {
       width: 100%;
@@ -169,13 +171,14 @@
       background: var(--bezel);
       border: 1px solid var(--bezel-edge);
       border-radius: 22px;
-      padding: 26px 30px 28px;
+      padding: 26px 30px 24px;
       box-shadow:
         0 20px 40px rgba(20, 26, 36, 0.10),
         0 2px 6px rgba(20, 26, 36, 0.06),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .e1001-screen-well {
+      position: relative;
       background: #dcdcd6;
       padding: 3px;
       border-radius: 6px;
@@ -183,24 +186,58 @@
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
       overflow: hidden;
     }
+    .screen-stack {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 800 / 480;
+    }
     .e1001-screen {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 800 / 480;
+      height: 100%;
       background: #ffffff;
       border-radius: 3px;
       image-rendering: crisp-edges;
       transition: filter 0.2s ease, opacity 0.15s ease;
     }
     .e1001-screen.paper-sim {
-      /* Mimics real monochrome Carta e-ink warm light-gray reflection */
       filter: contrast(0.92) brightness(0.94) sepia(0.08);
+    }
+    .screen-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+    .day-hit {
+      fill: transparent;
+      cursor: pointer;
+      transition: fill 0.12s ease, stroke 0.12s ease;
+    }
+    .day-hit:hover {
+      fill: rgba(34, 160, 85, 0.12);
+      stroke: #22a055;
+      stroke-width: 2;
+      stroke-dasharray: 4 2;
+    }
+    .day-hit.selected {
+      fill: rgba(17, 20, 24, 0.08);
+      stroke: #111418;
+      stroke-width: 2.5;
+    }
+    .screen-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
     }
     .e1001-brand-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 12px;
       padding: 0 4px;
       font-size: 11.5px;
@@ -217,13 +254,14 @@
       background: #fff;
       color: var(--text);
       font-size: 12px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
+      font-weight: 600;
     }
     .mini-btn:hover { background: #f3f5f8; }
 
-    /* Month Picker */
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -231,14 +269,264 @@
       padding: 18px 20px;
       margin-bottom: 18px;
     }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 15px;
+      margin: 0;
+      font-size: 16px;
       font-weight: 700;
     }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .sync-badge.dirty {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Event Form */
+    .event-form {
+      display: grid;
+      grid-template-columns: 155px 1fr 125px 145px auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid #111418;
+      outline-offset: -1px;
+    }
+    .form-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-primary {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #2a2f37; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-green {
+      height: 34px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-green:hover { background: #1c8848; }
+    .btn-green:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-ghost:hover { background: #f3f5f8; }
+    .btn-danger-sm {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-danger-sm:hover { background: #fee2e2; }
+
+    /* Event List */
+    .ev-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #edf0f4;
+    }
+    .ev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .ev-empty {
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: #fafbfc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    .ev-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .ev-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .ev-date-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: #111418;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ev-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .ev-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ev-tag {
+      font-size: 11px;
+      background: #e5e7eb;
+      color: #374151;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .ev-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Sync Panel */
+    .sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .sync-msg {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .sync-msg.ok { color: #166534; font-weight: 600; }
+    .sync-msg.err { color: var(--danger); font-weight: 600; }
+    .token-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+    }
+    .token-box.open { display: block; }
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .token-row input {
+      flex: 1;
+      min-width: 220px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .token-help {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Month Picker */
     .months-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
       gap: 8px;
     }
     .m-btn {
@@ -268,7 +556,7 @@
     .m-btn .meta {
       font-size: 11px;
       font-weight: 400;
-      opacity: 0.72;
+      opacity: 0.74;
     }
 
     /* Endpoint URLs Table */
@@ -322,10 +610,19 @@
     }
     .btn-sm:hover { background: #eef1f5; }
 
+    @media (max-width: 780px) {
+      .event-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .event-form .form-actions {
+        grid-column: 1 / -1;
+      }
+    }
     @media (max-width: 640px) {
       .e1001-frame { padding: 14px 14px 16px; border-radius: 14px; }
       .e1001-top-buttons { padding-right: 20px; }
       .hw-btn::after { display: none; }
+      .event-form { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -334,7 +631,7 @@
     <header>
       <div>
         <h1>reTerminal E1001 · 澳門公眾假期電子紙月曆</h1>
-        <p class="subtitle">7.5 吋黑白電子紙 (800×480) 實機排版預覽 · 每日澳門時間 00:05 經由 GitHub Actions 自動更新</p>
+        <p class="subtitle">7.5 吋黑白電子紙 (800×480) 實機排版預覽 · 支援任意日期添加個人事件並同步至 E1001</p>
       </div>
       <div class="status-pill" id="statusPill">
         <span class="status-dot"></span>
@@ -361,8 +658,12 @@
       </div>
       <div class="e1001-frame">
         <div class="e1001-screen-well">
-          <img id="screenImg" class="e1001-screen paper-sim" src="./calendar.png" width="800" height="480" alt="澳門電子紙月曆預覽" />
+          <div class="screen-stack">
+            <img id="screenImg" class="e1001-screen paper-sim" src="./calendar.png" width="800" height="480" alt="澳門電子紙月曆預覽" />
+            <svg id="screenOverlay" class="screen-overlay" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
         </div>
+        <div class="screen-hint">💡 提示：直接點擊螢幕上的任意日期格，即可快速為當天添加或編輯個人事件</div>
         <div class="e1001-brand-bar">
           <span>SEEED STUDIO · reTerminal E1001 (800×480)</span>
           <div class="nav-inline">
@@ -374,30 +675,129 @@
       </div>
     </section>
 
+    <!-- Custom Personal Events Manager -->
+    <section class="card" id="eventCard">
+      <div class="card-head">
+        <h2>個人自訂事件（自由在某天添加行程／生日／提醒）</h2>
+        <span class="sync-badge" id="syncBadge">● 已與 GitHub 同步</span>
+      </div>
+
+      <form class="event-form" id="eventForm">
+        <div class="field">
+          <label for="evDate">日期</label>
+          <input type="date" id="evDate" required />
+        </div>
+        <div class="field">
+          <label for="evTitle">事件名稱（右側清單完整顯示）</label>
+          <input type="text" id="evTitle" placeholder="例如：牙醫覆診 15:00、媽媽生日" maxlength="36" required />
+        </div>
+        <div class="field">
+          <label for="evShort">月曆格短稱（選填）</label>
+          <input type="text" id="evShort" placeholder="自動取前4字" maxlength="6" />
+        </div>
+        <div class="field">
+          <label for="evRepeat">重複頻率</label>
+          <select id="evRepeat">
+            <option value="none">單次事件</option>
+            <option value="yearly">每年重複</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="evSubmitBtn" type="submit">＋ 新增事件</button>
+          <button class="btn-ghost" id="evCancelEdit" type="button" style="display:none;">取消</button>
+        </div>
+      </form>
+
+      <div class="ev-toolbar">
+        <div class="seg-group" role="group">
+          <button class="seg-btn active" id="filterMonth" type="button">目前檢視月份</button>
+          <button class="seg-btn" id="filterAll" type="button">全部事件 (<span id="totalEvCount">0</span>)</button>
+        </div>
+        <button class="btn-ghost" id="btnDiscardLocal" type="button" style="display:none;">捨棄未同步修改</button>
+      </div>
+
+      <div class="ev-list" id="evList"></div>
+
+      <div class="sync-bar">
+        <div style="font-size:12.5px; color:var(--muted);">
+          同步後會更新 <code>events.json</code>，GitHub Actions 約 45 秒自動重繪 E1001 實體圖片。
+        </div>
+        <div class="sync-actions">
+          <button class="btn-green" id="btnSyncGitHub" type="button">一鍵同步到 GitHub（更新 E1001）</button>
+          <button class="btn-ghost" id="btnTokenToggle" type="button">GitHub Token 設定</button>
+          <button class="btn-ghost" id="btnCopyEdit" type="button">免 Token：複製並開 GitHub 編輯</button>
+        </div>
+      </div>
+
+      <div class="token-box" id="tokenBox">
+        <p class="token-help">
+          若想在網頁直接一鍵儲存事件到 E1001，請建立一支僅限本 Repo（<code>macau-eink-calendar</code>）具備
+          <strong>Contents: Read and write</strong> 權限的
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token</a>
+          並貼在下方。Token 只儲存在你的瀏覽器本機 <code>localStorage</code>，絕不上傳至第三方伺服器。
+        </p>
+        <div class="token-row">
+          <input type="password" id="ghTokenInput" placeholder="github_pat_..." autocomplete="off" />
+          <button class="btn-primary" id="btnSaveToken" type="button" style="height:34px;">儲存 Token</button>
+          <button class="btn-danger-sm" id="btnClearToken" type="button">清除 Token</button>
+        </div>
+      </div>
+      <div class="sync-msg" id="syncMsg"></div>
+    </section>
+
     <section class="card">
-      <h2>瀏覽各月份預覽（2026年12月 – 2027年12月）</h2>
+      <div class="card-head">
+        <h2>瀏覽各月份預覽（2026年12月 – 2027年12月）</h2>
+      </div>
       <div class="months-grid" id="monthsGrid"></div>
     </section>
 
     <section class="card">
-      <h2>E1001 到貨後可直接使用的連線網址</h2>
+      <div class="card-head">
+        <h2>E1001 到貨後可直接使用的連線網址</h2>
+      </div>
       <div class="url-list" id="urlList"></div>
     </section>
   </div>
 
   <script>
+    const REPO_OWNER = "jamesmok102";
+    const REPO_NAME = "macau-eink-calendar";
+    const STORAGE_DRAFT_KEY = "macau_eink_events_draft_v1";
+    const STORAGE_TOKEN_KEY = "macau_eink_gh_pat_v1";
+
     let state = {
       mode: "gray", // "gray" | "mono"
       months: [],
       currentMonthKey: null,
-      selectedIndex: -1, // -1 means live calendar.png
+      selectedIndex: -1,
       useLive: true,
+      selectedDate: null,
+      remoteEvents: [],
+      events: [],
+      editingId: null,
+      filter: "month", // "month" | "all"
+      imageCacheSalt: Math.floor(Date.now() / 60000),
     };
 
     const screenImg = document.getElementById("screenImg");
+    const screenOverlay = document.getElementById("screenOverlay");
     const statusText = document.getElementById("statusText");
     const monthsGrid = document.getElementById("monthsGrid");
     const urlList = document.getElementById("urlList");
+    const evList = document.getElementById("evList");
+    const evDate = document.getElementById("evDate");
+    const evTitle = document.getElementById("evTitle");
+    const evShort = document.getElementById("evShort");
+    const evRepeat = document.getElementById("evRepeat");
+    const evSubmitBtn = document.getElementById("evSubmitBtn");
+    const evCancelEdit = document.getElementById("evCancelEdit");
+    const syncBadge = document.getElementById("syncBadge");
+    const syncMsg = document.getElementById("syncMsg");
+    const btnDiscardLocal = document.getElementById("btnDiscardLocal");
+    const totalEvCount = document.getElementById("totalEvCount");
+    const tokenBox = document.getElementById("tokenBox");
+    const ghTokenInput = document.getElementById("ghTokenInput");
 
     function baseUrl() {
       const url = new URL(window.location.href);
@@ -407,25 +807,225 @@
       return `${url.origin}${path}`;
     }
 
+    function activeMonthObj() {
+      if (state.selectedIndex >= 0 && state.months[state.selectedIndex]) {
+        return state.months[state.selectedIndex];
+      }
+      return { year: 2027, month: 1, key: "2027-01" };
+    }
+
+    function isDirty() {
+      return JSON.stringify(normalizeEvents(state.events)) !== JSON.stringify(normalizeEvents(state.remoteEvents));
+    }
+
+    function normalizeEvents(list) {
+      return [...list]
+        .map((e) => ({
+          id: e.id,
+          date: e.date,
+          title: e.title,
+          short: e.short || e.title.slice(0, 4),
+          repeat: e.repeat === "yearly" ? "yearly" : "none",
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+    }
+
+    function saveDraft() {
+      if (isDirty()) {
+        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(state.events));
+      } else {
+        localStorage.removeItem(STORAGE_DRAFT_KEY);
+      }
+    }
+
+    function eventsForMonth(events, year, month) {
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const map = new Map();
+      for (const ev of events) {
+        const parts = (ev.date || "").split("-").map(Number);
+        if (parts.length !== 3) continue;
+        const [ey, em, ed] = parts;
+        let matchDay = null;
+        if (ev.repeat === "yearly") {
+          if (em === month && ed <= daysInMonth) matchDay = ed;
+        } else if (ey === year && em === month) {
+          matchDay = ed;
+        }
+        if (matchDay !== null) {
+          const ds = `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(matchDay).padStart(2, "0")}`;
+          if (!map.has(ds)) map.set(ds, []);
+          map.get(ds).push(ev);
+        }
+      }
+      return map;
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderOverlay() {
+      const m = activeMonthObj();
+      const year = m.year;
+      const month = m.month;
+      const firstDow = new Date(year, month - 1, 1).getDay(); // 0=Sun..6=Sat
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const numRows = Math.ceil((firstDow + daysInMonth) / 7);
+      const rowH = numRows === 5 ? 77 : 64;
+      const LEFT_X = 16;
+      const COL_W = 74;
+      const CELLS_TOP = 78;
+
+      const dirty = isDirty();
+      const monthEvents = eventsForMonth(state.events, year, month);
+      const remoteMonthEvents = eventsForMonth(state.remoteEvents, year, month);
+
+      let svg = "";
+
+      // Clickable hitboxes for every date in this month + live preview badges for unsaved edits
+      for (let day = 1; day <= daysInMonth; day++) {
+        const idx = firstDow + (day - 1);
+        const r = Math.floor(idx / 7);
+        const c = idx % 7;
+        const x0 = LEFT_X + c * COL_W;
+        const y0 = CELLS_TOP + r * rowH;
+        const ds = `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isSel = state.selectedDate === ds;
+        const localDayEv = monthEvents.get(ds) || [];
+        const remoteDayEv = remoteMonthEvents.get(ds) || [];
+        const dayChanged = JSON.stringify(localDayEv) !== JSON.stringify(remoteDayEv);
+
+        // If user edited this day locally (unsaved), preview it directly inside the cell
+        if (dirty && dayChanged) {
+          if (localDayEv.length > 0) {
+            const first = localDayEv[0];
+            const rawShort = first.short || first.title.slice(0, 4);
+            const label = localDayEv.length > 1
+              ? `${rawShort.slice(0, 3)}+${localDayEv.length - 1}`
+              : rawShort.slice(0, 5);
+            const pillY = y0 + rowH - 22;
+            svg += `<rect x="${x0 + 4}" y="${pillY}" width="${COL_W - 8}" height="18" rx="2" fill="#ffffff" stroke="#111418" stroke-width="1" />`;
+            svg += `<circle cx="${x0 + 10}" cy="${pillY + 9}" r="2.6" fill="#111418" />`;
+            svg += `<text x="${x0 + 16}" y="${pillY + 13}" font-size="11" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" fill="#111418">${escapeXml(label)}</text>`;
+          } else {
+            // Event removed locally - mask old bottom label area lightly in preview
+            const pillY = y0 + rowH - 22;
+            svg += `<rect x="${x0 + 4}" y="${pillY}" width="${COL_W - 8}" height="18" fill="#ffffff" opacity="0.92" />`;
+          }
+        }
+
+        svg += `<rect class="day-hit${isSel ? " selected" : ""}" data-date="${ds}" x="${x0 + 1}" y="${y0 + 1}" width="${COL_W - 2}" height="${rowH - 2}"><title>點擊新增或管理 ${ds} 的事件</title></rect>`;
+      }
+
+      if (dirty) {
+        svg += `<g pointer-events="none">
+          <rect x="550" y="3" width="234" height="16" rx="3" fill="#d97706" />
+          <text x="667" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Microsoft JhengHei, sans-serif">本機即時預覽 · 尚未同步至 E1001</text>
+        </g>`;
+      }
+
+      screenOverlay.innerHTML = svg;
+      screenOverlay.querySelectorAll(".day-hit").forEach((rect) => {
+        rect.addEventListener("click", () => {
+          const ds = rect.getAttribute("data-date");
+          state.selectedDate = ds;
+          evDate.value = ds;
+          cancelEditing(false);
+          renderOverlay();
+          evTitle.focus();
+          document.getElementById("eventCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function renderEventList() {
+      const m = activeMonthObj();
+      const dirty = isDirty();
+      syncBadge.textContent = dirty ? "● 有未同步變更（僅本機預覽）" : "● 已與 GitHub 同步";
+      syncBadge.classList.toggle("dirty", dirty);
+      btnDiscardLocal.style.display = dirty ? "inline-flex" : "none";
+      totalEvCount.textContent = String(state.events.length);
+
+      document.getElementById("filterMonth").classList.toggle("active", state.filter === "month");
+      document.getElementById("filterAll").classList.toggle("active", state.filter === "all");
+
+      let shown = [];
+      if (state.filter === "month") {
+        const map = eventsForMonth(state.events, m.year, m.month);
+        for (const [ds, list] of [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+          for (const ev of list) shown.push({ displayDate: ds, ev });
+        }
+      } else {
+        shown = normalizeEvents(state.events).map((ev) => ({ displayDate: ev.date, ev }));
+      }
+
+      if (!shown.length) {
+        evList.innerHTML = `<div class="ev-empty">${
+          state.filter === "month"
+            ? `${m.label} 目前沒有自訂事件 — 直接點擊上方月曆的任意一天即可新增！`
+            : "尚未新增任何自訂事件 — 直接點擊上方月曆日期或在表單填入事件即可開始。"
+        }</div>`;
+        return;
+      }
+
+      evList.innerHTML = shown
+        .map(({ displayDate, ev }) => {
+          const repTag = ev.repeat === "yearly" ? `<span class="ev-tag">每年重複</span>` : "";
+          const shortInfo = ev.short ? `格子顯示：● ${escapeXml(ev.short)}` : "";
+          return `
+            <div class="ev-item">
+              <div class="ev-main">
+                <span class="ev-date-pill">${escapeXml(displayDate)}</span>
+                <div>
+                  <div class="ev-title">${escapeXml(ev.title)} ${repTag}</div>
+                  <div class="ev-sub">${shortInfo}</div>
+                </div>
+              </div>
+              <div class="ev-btns">
+                <button class="btn-sm" type="button" onclick="jumpToDate('${ev.date}')">定位月份</button>
+                <button class="btn-sm" type="button" onclick="startEditEvent('${ev.id}')">編輯</button>
+                <button class="btn-danger-sm" type="button" onclick="deleteEvent('${ev.id}')">刪除</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderMonthsGrid() {
+      monthsGrid.innerHTML = state.months
+        .map((m, idx) => {
+          const mEvCount = [...eventsForMonth(state.events, m.year, m.month).values()].reduce((s, a) => s + a.length, 0);
+          const holBadge = m.holidayCount > 0 ? `${m.holidayCount} 假期` : "無假期";
+          const evBadge = mEvCount > 0 ? ` · ${mEvCount} 事件` : "";
+          const tag = m.key === state.currentMonthKey ? " · 本月" : "";
+          return `
+            <button class="m-btn${idx === state.selectedIndex ? " active" : ""}" type="button" data-idx="${idx}">
+              <span>${m.label}${tag}</span>
+              <span class="meta">${holBadge}${evBadge}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      monthsGrid.querySelectorAll(".m-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const isCur = state.months[idx].key === state.currentMonthKey;
+          selectMonth(idx, isCur);
+        });
+      });
+    }
+
     function renderUrls() {
       const base = baseUrl();
       const items = [
-        {
-          label: "免刷機 SenseCraft Seeedash (Web Content 800×480 專用頁)",
-          path: "e1001.html",
-        },
-        {
-          label: "即時本月圖片 · 4 級灰階 PNG",
-          path: "calendar.png",
-        },
-        {
-          label: "即時本月圖片 · 純黑白 1-bit PNG (ESPHome 推薦)",
-          path: "calendar_1bit.png",
-        },
-        {
-          label: "實體鍵翻頁用 · 上月 / 下月靜態圖 (1-bit)",
-          path: "next_1bit.png",
-        },
+        { label: "免刷機 SenseCraft Seeedash (Web Content 800×480 專用頁)", path: "e1001.html" },
+        { label: "即時本月圖片 · 4 級灰階 PNG", path: "calendar.png" },
+        { label: "即時本月圖片 · 純黑白 1-bit PNG (ESPHome 推薦)", path: "calendar_1bit.png" },
+        { label: "實體鍵翻頁用 · 下月靜態圖 (1-bit)", path: "next_1bit.png" },
       ];
       urlList.innerHTML = items
         .map((item) => {
@@ -457,26 +1057,74 @@
       }
     };
 
+    window.jumpToDate = (dateStr) => {
+      const ym = dateStr.slice(0, 7);
+      const idx = state.months.findIndex((m) => m.key === ym);
+      state.selectedDate = dateStr;
+      if (idx >= 0) {
+        selectMonth(idx, state.months[idx].key === state.currentMonthKey);
+      } else {
+        renderOverlay();
+      }
+    };
+
+    window.startEditEvent = (id) => {
+      const ev = state.events.find((e) => e.id === id);
+      if (!ev) return;
+      state.editingId = id;
+      state.selectedDate = ev.date;
+      evDate.value = ev.date;
+      evTitle.value = ev.title;
+      evShort.value = ev.short || "";
+      evRepeat.value = ev.repeat || "none";
+      evSubmitBtn.textContent = "儲存修改";
+      evCancelEdit.style.display = "inline-flex";
+      jumpToDate(ev.date);
+      evTitle.focus();
+    };
+
+    window.deleteEvent = (id) => {
+      state.events = state.events.filter((e) => e.id !== id);
+      if (state.editingId === id) cancelEditing();
+      saveDraft();
+      renderAllUI();
+    };
+
+    function cancelEditing(clearInputs = true) {
+      state.editingId = null;
+      evSubmitBtn.textContent = "＋ 新增事件";
+      evCancelEdit.style.display = "none";
+      if (clearInputs) {
+        evTitle.value = "";
+        evShort.value = "";
+        evRepeat.value = "none";
+      }
+    }
+
     function updateScreen() {
-      const bust = `?v=${Math.floor(Date.now() / 60000)}`;
+      const bust = `?v=${state.imageCacheSalt}`;
       if (state.useLive || state.selectedIndex < 0 || !state.months.length) {
         screenImg.src = (state.mode === "mono" ? "./calendar_1bit.png" : "./calendar.png") + bust;
       } else {
         const m = state.months[state.selectedIndex];
         screenImg.src = "./" + (state.mode === "mono" ? m.mono : m.gray) + bust;
       }
-
-      document.querySelectorAll(".m-btn").forEach((el, idx) => {
-        el.classList.toggle("active", idx === state.selectedIndex);
-      });
       document.getElementById("modeGray").classList.toggle("active", state.mode === "gray");
       document.getElementById("modeMono").classList.toggle("active", state.mode === "mono");
+      renderOverlay();
+      renderMonthsGrid();
+      renderEventList();
+    }
+
+    function renderAllUI() {
+      renderOverlay();
+      renderMonthsGrid();
+      renderEventList();
     }
 
     function selectMonth(idx, isLive = false) {
       if (!state.months.length) return;
-      const clamped = Math.max(0, Math.min(state.months.length - 1, idx));
-      state.selectedIndex = clamped;
+      state.selectedIndex = Math.max(0, Math.min(state.months.length - 1, idx));
       state.useLive = isLive;
       updateScreen();
     }
@@ -491,10 +1139,186 @@
     function stepMonth(delta) {
       if (!state.months.length) return;
       const nextIdx = (state.selectedIndex + delta + state.months.length) % state.months.length;
-      const isCur = state.months[nextIdx].key === state.currentMonthKey;
-      selectMonth(nextIdx, isCur);
+      selectMonth(nextIdx, state.months[nextIdx].key === state.currentMonthKey);
     }
 
+    // Event Form Submit
+    document.getElementById("eventForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dateVal = evDate.value.trim();
+      const titleVal = evTitle.value.trim();
+      if (!dateVal || !titleVal) return;
+      const shortVal = evShort.value.trim() || titleVal.slice(0, 4);
+      const repeatVal = evRepeat.value === "yearly" ? "yearly" : "none";
+
+      if (state.editingId) {
+        state.events = state.events.map((ev) =>
+          ev.id === state.editingId
+            ? { ...ev, date: dateVal, title: titleVal, short: shortVal, repeat: repeatVal }
+            : ev
+        );
+      } else {
+        state.events.push({
+          id: `evt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          date: dateVal,
+          title: titleVal,
+          short: shortVal,
+          repeat: repeatVal,
+        });
+      }
+
+      state.selectedDate = dateVal;
+      cancelEditing(true);
+      saveDraft();
+      setSyncMsg("已在預覽畫面加入事件！記得點擊「一鍵同步到 GitHub」讓實體 E1001 圖片一併更新。", "");
+      jumpToDate(dateVal);
+    });
+
+    evCancelEdit.addEventListener("click", () => cancelEditing(true));
+    document.getElementById("filterMonth").addEventListener("click", () => {
+      state.filter = "month";
+      renderEventList();
+    });
+    document.getElementById("filterAll").addEventListener("click", () => {
+      state.filter = "all";
+      renderEventList();
+    });
+    btnDiscardLocal.addEventListener("click", () => {
+      state.events = JSON.parse(JSON.stringify(state.remoteEvents));
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      cancelEditing(true);
+      setSyncMsg("已恢復為 GitHub 雲端事件資料。", "");
+      renderAllUI();
+    });
+
+    // GitHub Token & Sync
+    function setSyncMsg(text, kind = "") {
+      syncMsg.textContent = text;
+      syncMsg.className = "sync-msg" + (kind ? ` ${kind}` : "");
+    }
+
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    document.getElementById("btnTokenToggle").addEventListener("click", () => {
+      tokenBox.classList.toggle("open");
+      ghTokenInput.value = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
+    });
+    document.getElementById("btnSaveToken").addEventListener("click", () => {
+      const val = ghTokenInput.value.trim();
+      if (!val) return;
+      localStorage.setItem(STORAGE_TOKEN_KEY, val);
+      tokenBox.classList.remove("open");
+      setSyncMsg("GitHub Token 已儲存在本機瀏覽器，現在可以直接點擊「一鍵同步到 GitHub」！", "ok");
+    });
+    document.getElementById("btnClearToken").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      ghTokenInput.value = "";
+      setSyncMsg("已清除本機儲存的 GitHub Token。", "");
+    });
+
+    document.getElementById("btnCopyEdit").addEventListener("click", async () => {
+      const payload = JSON.stringify({ version: 1, events: normalizeEvents(state.events) }, null, 2) + "\n";
+      try {
+        await navigator.clipboard.writeText(payload);
+        setSyncMsg("已複製 events.json 內容！請在剛開啟的 GitHub 編輯頁面全選貼上並按 Commit changes。", "ok");
+      } catch {
+        setSyncMsg("已開啟 GitHub 編輯頁面，請手動貼上事件 JSON。", "");
+      }
+      window.open(`https://github.com/${REPO_OWNER}/${REPO_NAME}/edit/main/events.json`, "_blank", "noopener");
+    });
+
+    document.getElementById("btnSyncGitHub").addEventListener("click", async () => {
+      const token = (localStorage.getItem(STORAGE_TOKEN_KEY) || "").trim();
+      if (!token) {
+        tokenBox.classList.add("open");
+        ghTokenInput.focus();
+        setSyncMsg("請先貼入僅限本 Repo 的 GitHub Fine-grained Token（或使用右側「免 Token」按鈕）。", "err");
+        return;
+      }
+
+      const btn = document.getElementById("btnSyncGitHub");
+      btn.disabled = true;
+      setSyncMsg("正在推送 events.json 至 GitHub…");
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/events.json`;
+        const headers = {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        };
+
+        // 1. Get current SHA
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        } else if (getRes.status !== 404) {
+          const err = await getRes.json().catch(() => ({}));
+          throw new Error(err.message || `讀取 events.json 失敗 (HTTP ${getRes.status})`);
+        }
+
+        // 2. Commit updated events.json
+        const cleanEvents = normalizeEvents(state.events);
+        const contentText = JSON.stringify({ version: 1, events: cleanEvents }, null, 2) + "\n";
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: `chore: update personal calendar events (${cleanEvents.length} items)`,
+            content: encodeUtf8Base64(contentText),
+            sha,
+          }),
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `寫入失敗 (HTTP ${putRes.status})，請確認 Token 具備 Contents Read & Write 權限`);
+        }
+
+        state.remoteEvents = JSON.parse(JSON.stringify(cleanEvents));
+        state.events = JSON.parse(JSON.stringify(cleanEvents));
+        localStorage.removeItem(STORAGE_DRAFT_KEY);
+        renderAllUI();
+
+        setSyncMsg("✓ 已成功提交 events.json！GitHub Actions 正在背景重新渲染 E1001 圖片（約 45–60 秒），完成後將自動刷新畫面…", "ok");
+
+        // 3. Poll docs/events.json until Pages publishes the newly rendered bundle
+        const targetSig = JSON.stringify(cleanEvents);
+        let tries = 0;
+        const timer = setInterval(async () => {
+          tries += 1;
+          try {
+            const check = await fetch(`./events.json?bust=${Date.now()}`);
+            if (check.ok) {
+              const pub = await check.json();
+              if (JSON.stringify(normalizeEvents(pub.events || [])) === targetSig) {
+                clearInterval(timer);
+                state.imageCacheSalt = Date.now();
+                updateScreen();
+                setSyncMsg("✓ E1001 實體圖片與 GitHub Pages 已全部更新完成！", "ok");
+                return;
+              }
+            }
+          } catch {}
+          if (tries >= 24) {
+            clearInterval(timer);
+            setSyncMsg("✓ events.json 已提交；GitHub Pages 稍後會完成部署，屆時重新整理頁面即可看到最新圖片。", "ok");
+          }
+        }, 5000);
+      } catch (err) {
+        setSyncMsg(`同步失敗：${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Display mode & hardware buttons
     document.getElementById("modeGray").addEventListener("click", () => {
       state.mode = "gray";
       updateScreen();
@@ -506,7 +1330,6 @@
     document.getElementById("paperToggle").addEventListener("change", (e) => {
       screenImg.classList.toggle("paper-sim", e.target.checked);
     });
-
     ["hwPrev", "btnPrev"].forEach((id) =>
       document.getElementById(id).addEventListener("click", () => stepMonth(-1))
     );
@@ -518,6 +1341,7 @@
     );
 
     window.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
       if (e.key === "ArrowLeft") stepMonth(-1);
       else if (e.key === "ArrowRight") stepMonth(1);
       else if (e.key === "Home") goHome();
@@ -526,37 +1350,37 @@
     async function init() {
       renderUrls();
       try {
-        const res = await fetch(`./status.json?v=${Date.now()}`);
-        if (!res.ok) throw new Error("status.json not found");
-        const data = await res.json();
+        const [statusRes, eventsRes] = await Promise.all([
+          fetch(`./status.json?v=${Date.now()}`),
+          fetch(`./events.json?v=${Date.now()}`).catch(() => null),
+        ]);
+        if (!statusRes.ok) throw new Error("status.json not found");
+        const data = await statusRes.json();
         state.months = data.months || [];
         state.currentMonthKey = data.currentMonth;
+        evDate.value = data.today || "2027-01-01";
+
+        if (eventsRes && eventsRes.ok) {
+          const evData = await eventsRes.json();
+          state.remoteEvents = normalizeEvents(evData.events || []);
+        }
+
+        // Restore unsaved local draft if present
+        const draftRaw = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (draftRaw) {
+          try {
+            state.events = normalizeEvents(JSON.parse(draftRaw));
+          } catch {
+            state.events = JSON.parse(JSON.stringify(state.remoteEvents));
+          }
+        } else {
+          state.events = JSON.parse(JSON.stringify(state.remoteEvents));
+        }
 
         const nextInfo = data.nextHoliday
           ? ` · 下個假期：${data.nextHoliday.name}（${data.nextHoliday.daysLeft} 天後）`
           : "";
         statusText.textContent = `澳門日期 ${data.today}${nextInfo}`;
-
-        monthsGrid.innerHTML = state.months
-          .map((m, idx) => {
-            const badge = m.holidayCount > 0 ? `${m.holidayCount} 項假期` : "無公眾假期";
-            const tag = m.key === data.currentMonth ? " · 本月" : "";
-            return `
-              <button class="m-btn" type="button" data-idx="${idx}">
-                <span>${m.label}${tag}</span>
-                <span class="meta">${badge}</span>
-              </button>
-            `;
-          })
-          .join("");
-
-        monthsGrid.querySelectorAll(".m-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            const isCur = state.months[idx].key === state.currentMonthKey;
-            selectMonth(idx, isCur);
-          });
-        });
 
         goHome();
       } catch (err) {

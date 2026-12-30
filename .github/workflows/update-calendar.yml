@@ -4,6 +4,13 @@ on:
   schedule:
     # 00:05 Asia/Macau (UTC+8) = 16:05 UTC every day
     - cron: "5 16 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "events.json"
+      - "holidays_macau.json"
+      - "render_calendar.py"
   workflow_dispatch:
     inputs:
       date:
@@ -13,6 +20,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: macau-eink-calendar-render
+  cancel-in-progress: false
 
 jobs:
   render-and-publish:
@@ -46,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/calendar.png docs/calendar_1bit.png docs/prev.png docs/prev_1bit.png docs/next.png docs/next_1bit.png docs/status.json docs/months/
+          git add docs/calendar.png docs/calendar_1bit.png docs/prev.png docs/prev_1bit.png docs/next.png docs/next_1bit.png docs/status.json docs/events.json docs/months/
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
