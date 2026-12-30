@@ -2,6 +2,13 @@
   "version": 1,
   "events": [
     {
+      "id": "evt_mya5m1bw_vtxv",
+      "date": "2026-12-31",
+      "title": "初法收貨",
+      "short": "初法收貨",
+      "repeat": "none"
+    },
+    {
       "id": "evt_mya5gxei_hy2u",
       "date": "2027-01-15",
       "title": "初法交場",
