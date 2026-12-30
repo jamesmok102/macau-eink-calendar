@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "events": []
+  "events": [
+    {
+      "id": "evt_mya5gxei_hy2u",
+      "date": "2027-01-15",
+      "title": "初法交場",
+      "short": "初法交場",
+      "repeat": "none"
+    },
+    {
+      "id": "evt_mya5hoq0_gnv8",
+      "date": "2027-01-18",
+      "title": "A5消防",
+      "short": "A5消防",
+      "repeat": "none"
+    }
+  ]
 }
