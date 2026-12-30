@@ -1,0 +1,130 @@
+{
+  "today": "2026-12-30",
+  "currentMonth": "2026-12",
+  "updatedAtMacau": "2026-12-30 20:44",
+  "timezone": "Asia/Macau",
+  "nextHoliday": {
+    "date": "2027-01-01",
+    "name": "元旦",
+    "daysLeft": 2
+  },
+  "months": [
+    {
+      "key": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "label": "2026年12月",
+      "holidayCount": 7,
+      "gray": "months/2026-12.png",
+      "mono": "months/2026-12_1bit.png"
+    },
+    {
+      "key": "2027-01",
+      "year": 2027,
+      "month": 1,
+      "label": "2027年1月",
+      "holidayCount": 1,
+      "gray": "months/2027-01.png",
+      "mono": "months/2027-01_1bit.png"
+    },
+    {
+      "key": "2027-02",
+      "year": 2027,
+      "month": 2,
+      "label": "2027年2月",
+      "holidayCount": 6,
+      "gray": "months/2027-02.png",
+      "mono": "months/2027-02_1bit.png"
+    },
+    {
+      "key": "2027-03",
+      "year": 2027,
+      "month": 3,
+      "label": "2027年3月",
+      "holidayCount": 3,
+      "gray": "months/2027-03.png",
+      "mono": "months/2027-03_1bit.png"
+    },
+    {
+      "key": "2027-04",
+      "year": 2027,
+      "month": 4,
+      "label": "2027年4月",
+      "holidayCount": 1,
+      "gray": "months/2027-04.png",
+      "mono": "months/2027-04_1bit.png"
+    },
+    {
+      "key": "2027-05",
+      "year": 2027,
+      "month": 5,
+      "label": "2027年5月",
+      "holidayCount": 3,
+      "gray": "months/2027-05.png",
+      "mono": "months/2027-05_1bit.png"
+    },
+    {
+      "key": "2027-06",
+      "year": 2027,
+      "month": 6,
+      "label": "2027年6月",
+      "holidayCount": 1,
+      "gray": "months/2027-06.png",
+      "mono": "months/2027-06_1bit.png"
+    },
+    {
+      "key": "2027-07",
+      "year": 2027,
+      "month": 7,
+      "label": "2027年7月",
+      "holidayCount": 0,
+      "gray": "months/2027-07.png",
+      "mono": "months/2027-07_1bit.png"
+    },
+    {
+      "key": "2027-08",
+      "year": 2027,
+      "month": 8,
+      "label": "2027年8月",
+      "holidayCount": 0,
+      "gray": "months/2027-08.png",
+      "mono": "months/2027-08_1bit.png"
+    },
+    {
+      "key": "2027-09",
+      "year": 2027,
+      "month": 9,
+      "label": "2027年9月",
+      "holidayCount": 1,
+      "gray": "months/2027-09.png",
+      "mono": "months/2027-09_1bit.png"
+    },
+    {
+      "key": "2027-10",
+      "year": 2027,
+      "month": 10,
+      "label": "2027年10月",
+      "holidayCount": 4,
+      "gray": "months/2027-10.png",
+      "mono": "months/2027-10_1bit.png"
+    },
+    {
+      "key": "2027-11",
+      "year": 2027,
+      "month": 11,
+      "label": "2027年11月",
+      "holidayCount": 1,
+      "gray": "months/2027-11.png",
+      "mono": "months/2027-11_1bit.png"
+    },
+    {
+      "key": "2027-12",
+      "year": 2027,
+      "month": 12,
+      "label": "2027年12月",
+      "holidayCount": 7,
+      "gray": "months/2027-12.png",
+      "mono": "months/2027-12_1bit.png"
+    }
+  ]
+}

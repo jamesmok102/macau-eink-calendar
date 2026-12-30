@@ -1,0 +1,80 @@
+# Seeed Studio reTerminal E1001 - ESPHome GitHub Pages Static Calendar Snippet
+# 將以下片段合併至 Seeed Firmware Hub 匯出的 reTerminal E1001 基礎 YAML 中
+# （保留原本的 esp32 / wifi / spi / display 腳位與感測器定義）
+
+substitutions:
+  calendar_base_url: "https://jamesmok102.github.io/macau-eink-calendar"
+
+http_request:
+  verify_ssl: false
+  timeout: 15s
+
+online_image:
+  - url: "${calendar_base_url}/calendar_1bit.png"
+    id: macau_calendar_img
+    format: png
+    type: BINARY
+    on_download_finished:
+      - component.update: epaper_display
+
+  - url: "${calendar_base_url}/prev_1bit.png"
+    id: macau_prev_img
+    format: png
+    type: BINARY
+    on_download_finished:
+      - component.update: epaper_display
+
+  - url: "${calendar_base_url}/next_1bit.png"
+    id: macau_next_img
+    format: png
+    type: BINARY
+    on_download_finished:
+      - component.update: epaper_display
+
+globals:
+  - id: active_page
+    type: int
+    restore_value: no
+    initial_value: "0"  # 0=本月, -1=上月, 1=下月
+
+# 每天澳門時間 00:30 自動拉取最新圖片（避開 GitHub Actions 00:05 排程延遲）
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: "Asia/Macau"
+    on_time:
+      - seconds: 0
+        minutes: 30
+        hours: 0
+        then:
+          - globals.set:
+              id: active_page
+              value: "0"
+          - component.update: macau_calendar_img
+
+# 在既有的 display lambda 中繪製對應頁面：
+# display:
+#   - platform: waveshare_epaper
+#     id: epaper_display
+#     lambda: |-
+#       if (id(active_page) == -1) {
+#         it.image(0, 0, id(macau_prev_img));
+#       } else if (id(active_page) == 1) {
+#         it.image(0, 0, id(macau_next_img));
+#       } else {
+#         it.image(0, 0, id(macau_calendar_img));
+#       }
+#
+# 實體按鍵動作範例（合併到 E1001 binary_sensor 按鍵）：
+# 左鍵 -> 顯示上個月:
+#   on_press:
+#     - globals.set: { id: active_page, value: "-1" }
+#     - component.update: macau_prev_img
+# 右鍵 -> 顯示下個月:
+#   on_press:
+#     - globals.set: { id: active_page, value: "1" }
+#     - component.update: macau_next_img
+# 綠色鍵 -> 回到本月並重新整理:
+#   on_press:
+#     - globals.set: { id: active_page, value: "0" }
+#     - component.update: macau_calendar_img

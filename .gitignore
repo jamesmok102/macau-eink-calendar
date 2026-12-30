@@ -1,0 +1,13 @@
+# Keep original local context PDF out of public GitHub repo
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

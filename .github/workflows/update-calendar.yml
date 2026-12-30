@@ -1,0 +1,55 @@
+name: Auto Update Macau E-Ink Calendar
+
+on:
+  schedule:
+    # 00:05 Asia/Macau (UTC+8) = 16:05 UTC every day
+    - cron: "5 16 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional override date (YYYY-MM-DD); leave blank for today (Asia/Macau)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Traditional Chinese fonts & Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          pip install -r requirements.txt
+
+      - name: Render 800x480 Macau E-Ink Calendar PNGs
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$INPUT_DATE" ]; then
+            python3 render_calendar.py --date "$INPUT_DATE" --build-site docs
+          else
+            python3 render_calendar.py --build-site docs
+          fi
+
+      - name: Commit updated images to docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/calendar.png docs/calendar_1bit.png docs/prev.png docs/prev_1bit.png docs/next.png docs/next_1bit.png docs/status.json docs/months/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update Macau E-Ink calendar ($(TZ=Asia/Macau date +%Y-%m-%d))"
+            git push
+          fi

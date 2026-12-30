@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=800, initial-scale=1" />
+  <title>Macau E-Ink Calendar (800×480)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 800px;
+      height: 480px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    img {
+      display: block;
+      width: 800px;
+      height: 480px;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <img id="cal" src="./calendar.png" alt="Macau SAR E-Ink Calendar" />
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const page = params.get("page"); // prev | next | current
+    const img = document.getElementById("cal");
+    const base = page === "prev" ? "prev" : page === "next" ? "next" : "calendar";
+    const suffix = mode === "1bit" ? "_1bit.png" : ".png";
+    img.src = `./${base}${suffix}?t=${Math.floor(Date.now() / 60000)}`;
+  </script>
+</body>
+</html>
