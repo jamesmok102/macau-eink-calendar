@@ -1,13 +1,13 @@
 {
-  "today": "2027-01-01",
+  "today": "2027-01-02",
   "currentMonth": "2027-01",
-  "updatedAtMacau": "2027-01-01 05:49",
+  "updatedAtMacau": "2027-01-02 06:06",
   "timezone": "Asia/Macau",
   "eventTotal": 3,
   "nextHoliday": {
     "date": "2027-02-06",
     "name": "農曆正月初一",
-    "daysLeft": 36
+    "daysLeft": 35
   },
   "months": [
     {
